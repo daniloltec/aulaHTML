@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel de Pedidos — Admin</title>
+    <style>
+      :root {
+        --texto: #1a1a1a;
+        --texto-suave: #6b6b6b;
+        --borda: #e8e8e8;
+        --fundo: #ffffff;
+        --pago: #1a7f37;
+        --pendente: #9a6700;
+        --circulo: #f0f0f0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--texto);
+        background: var(--fundo);
+      }
+
+      /* Menu lateral */
+      aside {
+        width: 200px;
+        flex-shrink: 0;
+        padding: 1.5rem 1.25rem;
+        border-right: 1px solid var(--borda);
+      }
+
+      aside .marca {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+      }
+
+      aside nav ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      aside nav a {
+        color: var(--texto);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      aside nav a[aria-current="page"] {
+        font-weight: 700;
+      }
+
+      aside nav .icone {
+        width: 1rem;
+        height: 1rem;
+        opacity: 0.7;
+      }
+
+      /* Conteúdo principal */
+      main {
+        flex: 1;
+        padding: 2rem 2.5rem;
+        max-width: 720px;
+      }
+
+      section + section {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--borda);
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+      }
+
+      .subtitulo {
+        color: var(--texto-suave);
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+      }
+
+      h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      /* Tabela de pedidos */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      th {
+        text-align: left;
+        font-weight: 600;
+        padding: 0.5rem 0.75rem 0.75rem 0;
+        border-bottom: 1px solid var(--borda);
+      }
+
+      td {
+        padding: 0.65rem 0.75rem 0.65rem 0;
+        border-bottom: 1px solid var(--borda);
+      }
+
+      tfoot td {
+        font-weight: 700;
+        border-bottom: none;
+        padding-top: 0.9rem;
+      }
+
+      .status-pago {
+        color: var(--pago);
+        font-weight: 600;
+      }
+
+      .status-pendente {
+        color: var(--pendente);
+        font-weight: 600;
+      }
+
+      /* Fluxo de processamento */
+      .fluxo {
+        list-style: none;
+        counter-reset: etapa;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .fluxo li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        counter-increment: etapa;
+      }
+
+      .fluxo li::before {
+        content: counter(etapa);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background: var(--circulo);
+        font-size: 0.85rem;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      /* Detalhes do pedido */
+      .detalhes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 2rem;
+      }
+
+      .detalhes div dt {
+        color: var(--texto-suave);
+        font-size: 0.85rem;
+        margin-bottom: 0.15rem;
+      }
+
+      .detalhes div dd {
+        font-weight: 500;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          flex-direction: column;
+        }
+
+        aside {
+          width: 100%;
+          border-right: none;
+          border-bottom: 1px solid var(--borda);
+        }
+
+        aside nav ul {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        main {
+          padding: 1.5rem;
+        }
+
+        .detalhes {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <p class="marca">Admin</p>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li>
+            <a href="#inicio">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-10.5z" />
+              </svg>
+              Início
+            </a>
+          </li>
+          <li>
+            <a href="#pedidos" aria-current="page">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <path d="M9 12h6M9 16h4" />
+              </svg>
+              Pedidos
+            </a>
+          </li>
+          <li>
+            <a href="#produtos">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <path d="M3.3 7 12 12l8.7-5M12 22V12" />
+              </svg>
+              Produtos
+            </a>
+          </li>
+          <li>
+            <a href="#clientes">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+              Clientes
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="pedidos" aria-labelledby="titulo-pedidos">
+        <h1 id="titulo-pedidos">Painel de pedidos</h1>
+        <p class="subtitulo">Gerencie os pedidos da sua loja.</p>
+
+        <table>
+          <caption class="visually-hidden">
+            Lista de pedidos da loja
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Cliente</th>
+              <th scope="col">Valor</th>
+              <th scope="col">Pagamento</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>001</td>
+              <td>Ana</td>
+              <td>R$ 150,00</td>
+              <td>Pix</td>
+              <td><span class="status-pago">Pago</span></td>
+            </tr>
+            <tr>
+              <td>002</td>
+              <td>João</td>
+              <td>R$ 89,90</td>
+              <td>Cartão</td>
+              <td><span class="status-pendente">Pendente</span></td>
+            </tr>
+            <tr>
+              <td>003</td>
+              <td>Maria</td>
+              <td>R$ 220,00</td>
+              <td>Boleto</td>
+              <td><span class="status-pago">Pago</span></td>
+            </tr>
+            <tr>
+              <td>004</td>
+              <td>Carlos</td>
+              <td>R$ 75,50</td>
+              <td>Pix</td>
+              <td><span class="status-pendente">Pendente</span></td>
+            </tr>
+            <tr>
+              <td>005</td>
+              <td>Fernanda</td>
+              <td>R$ 310,00</td>
+              <td>Cartão</td>
+              <td><span class="status-pago">Pago</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Total</td>
+              <td colspan="3">R$ 845,40</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section aria-labelledby="titulo-fluxo">
+        <h2 id="titulo-fluxo">Fluxo de processamento</h2>
+        <ol class="fluxo">
+          <li>Receber pedido</li>
+          <li>Confirmar pagamento</li>
+          <li>Separar produtos</li>
+          <li>Enviar pedido</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="titulo-detalhes">
+        <h2 id="titulo-detalhes">Detalhes do pedido #001</h2>
+        <dl class="detalhes">
+          <div>
+            <dt>Cliente</dt>
+            <dd>Ana Silva</dd>
+          </div>
+          <div>
+            <dt>Pagamento</dt>
+            <dd>Pix</dd>
+          </div>
+          <div>
+            <dt>Entrega</dt>
+            <dd>Transportadora</dd>
+          </div>
+          <div>
+            <dt>Valor</dt>
+            <dd>R$ 150,00</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </body>
+</html>

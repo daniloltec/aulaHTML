@@ -1,0 +1,66 @@
+================================================================================
+DESAFIO 1 — Painel administrativo de pedidos
+Evidências e decisões de marcação
+================================================================================
+
+1) Decisões de tags HTML adotadas
+--------------------------------------------------------------------------------
+- <aside> + <nav> + <ul>/<li>/<a>: o menu lateral é conteúdo auxiliar de
+  navegação. <aside> separa o menu do conteúdo principal; <nav> indica região
+  de navegação; a lista e os links tornam os itens acessíveis e reutilizáveis.
+
+- <main> + <section>: <main> concentra o conteúdo principal da página; cada
+  bloco (pedidos, fluxo e detalhes) ficou em uma <section> com título próprio,
+  facilitando leitura, manutenção e navegação por leitores de tela.
+
+- <h1> e <h2>: <h1> usei para o título principal da página, no caso, Painel de pedidos
+  e os subtítulos usei <h2>, respeitando a hierarquia de títulos.
+
+- <table>, <thead>, <tbody>, <tfoot>, <th scope="col"> e <caption>: a tabela
+  organiza pedidos em linhas e colunas. <thead> guarda os cabeçalhos, <tbody>
+  os dados e <tfoot> o valor total. scope="col" e <caption> melhoram a
+  acessibilidade da tabela.
+
+- <span> com classes de status: diferencia visualmente "Pago" e "Pendente"
+  sem alterar o significado do dado na célula.
+
+- <ol>: as etapas de processamento têm ordem fixa (1→4); lista ordenada
+  comunica essa sequência de forma semântica.
+
+- <dl>, <dt> e <dd>: nos detalhes do pedido, cada rótulo (<dt>) acompanha seu
+  valor (<dd>), adequado para pares "campo / informação".
+
+- aria-label, aria-current e aria-labelledby: reforçam acessibilidade (nome do
+  menu, item ativo e associação seção–título) sem depender só do visual.
+
+
+2) Prompt usado (caso de uso de IA)
+--------------------------------------------------------------------------------
+"Uma empresa de e-commerce contratou sua equipe para desenvolver a estrutura
+inicial de um painel administrativo... [requisitos funcionais 1–6 e entregáveis].
+Referência visual do mock anexada (sidebar Admin, painel de pedidos, fluxo e
+detalhes)."
+
+A IA ajudou a completar a estrutura semântica, alinhar ao mock e redigir esta
+evidência. A base inicial (aside/nav e início da tabela) já existia no projeto.
+
+
+3) Algo no código que ainda não ficou claro
+--------------------------------------------------------------------------------
+- O atributo aria-current="page" no link "Pedidos": entendo que marca a página
+  atual para tecnologias assistivas, mas ainda estou fixando quando usá-lo em
+  relação a classes CSS de item ativo.
+
+- O uso de <div> dentro de <dl> para agrupar cada par dt/dd no grid: funciona
+  bem no layout, mas ainda estou confirmando se essa estrutura é a mais
+  recomendada em todos os contextos de acessibilidade.
+
+
+4) O exercício ajudou no aprendizado?
+--------------------------------------------------------------------------------
+Sim. Reforçou tags já vistas em sala (<nav>, <ul>, <ol>, <table>, <thead>,
+<tbody>, <tfoot>, <dl>/<dt>/<dd>, <section>, <main>) e aprofundou atributos
+como scope, colspan, aria-current e aria-labelledby. Também ficou mais clara a
+diferença entre lista ordenada (fluxo com sequência) e lista de definição
+(detalhes com rótulo e valor), além do papel do <tfoot> para totais — padrão
+praticado na aula de tabelas.
